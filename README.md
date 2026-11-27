@@ -5,7 +5,7 @@ Two agent skills for getting a **fun, distinctive icon and first-run screen** (o
 | Skill | Use it when |
 |---|---|
 | [`freelancer-design-round`](skills/freelancer-design-round/SKILL.md) | You want several genuinely different options (ten designers in parallel), or a first round was samey or rejected, or you have a reference style to build one concept from |
-| [`design-finish-ui`](skills/design-finish-ui/SKILL.md) | You picked a concept and want every screen and state, light and dark, a style guide with real tokens, a toolkit mapping and final artwork |
+| [`design-finish-ui`](skills/design-finish-ui/SKILL.md) | You picked a concept and want every screen and state, light and dark, a style guide with real tokens, a toolkit mapping and final artwork. It starts from two ready templates (a style-guide page and a three-screen onboarding that share one token block) |
 
 ## Why it works
 - **Variety is made by the brief.** Every designer gets a fixed starting idea ("lens") and a fixed colour family; a ban list removes the clichés of an earlier round; one designer is a wildcard.
@@ -27,7 +27,8 @@ Say what you need, for example: *"I need a new app icon and a first-run onboardi
 ## Files
 ```
 skills/freelancer-design-round/   SKILL.md, references/{brief-template,lenses}.md, scripts/{shot.swift,build_gallery.py,build_compare.py}
-skills/design-finish-ui/          SKILL.md, references/{lead-designer-prompt,style-guide-checklist}.md, scripts/shot.swift
+skills/design-finish-ui/          SKILL.md, references/{lead-designer-prompt,style-guide-checklist}.md, scripts/shot.swift,
+                                  templates/{style-guide.template.html,onboarding.template.html,TEMPLATES.md}
 ```
 
 ## Licence
