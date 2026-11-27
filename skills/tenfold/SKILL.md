@@ -1,9 +1,9 @@
 ---
-name: freelancer-design-round
+name: tenfold
 description: Use when a product needs a new icon, logo, brand look, first-run screen or other visual identity and the owner wants several genuinely different options to choose from, when a first design round came back samey or was rejected, when the owner supplies a reference style or component to build a concept from, or when asked to "hire freelancers" or run ten designers in parallel.
 ---
 
-# Freelancer design round
+# Tenfold: ten designers, one brief, you pick
 
 ## Overview
 
@@ -17,7 +17,7 @@ Seen in practice: with soft lenses and a shared "calm, soft, seal" style line, 6
 - A round was rejected or looked samey: run round two (see "If the owner rejects all of them").
 - The owner gives a reference page or component and says "build one in this style".
 
-Not for: one small tweak, a single known direction (use `design-finish-ui`), or work that needs real brand research with a client.
+Not for: one small tweak, a single known direction (use `firstlight`), or work that needs real brand research with a client.
 
 ## The loop
 
@@ -30,7 +30,7 @@ Not for: one small tweak, a single known direction (use `design-finish-ui`), or 
 5. **Dispatch all designers in ONE message**, one Agent call each: the strongest model available, medium effort, prompt = "read BRIEF.md; your folder; your lens and colour family". Tell each: do not open other folders, render before you judge, read your own PNGs, iterate at least twice, final reply at most 100 words (folder, concept name, pitch, what did not work).
 6. **Build the gallery** `python3 scripts/build_gallery.py <root> --title "..." [--baseline today.svg] [--names names.json]`, render it with `shot` and **look at the screenshot yourself**. Fix duplicate or process-word titles with `--names`.
 7. **Report to the owner** in their language, short: one line per concept, the convergence groups, the weak points each designer admitted **plus what you saw in the render** (for example "reads as a mushroom at 256 px"), and a recommendation if asked. Ask for numbers or a mix ("icon from 03, onboarding from 01"). Open `index.html`.
-8. **Shortlist of two or more:** `python3 scripts/build_compare.py <root> 01-x 06-y` and give the honest differences (what survives at 16 px, what has a story, what is generic or near a known brand) before they choose. After the pick, hand over to `design-finish-ui` (the second skill in this repository).
+8. **Shortlist of two or more:** `python3 scripts/build_compare.py <root> 01-x 06-y` and give the honest differences (what survives at 16 px, what has a story, what is generic or near a known brand) before they choose. After the pick, hand over to `firstlight` (the sibling skill: github.com/KJ-AIML/firstlight).
 
 ## If the owner rejects all of them
 
@@ -54,4 +54,4 @@ Do not copy it. Write `REFERENCE-<name>.md`: the tokens (colours, radii, type), 
 
 ## Quick reference
 
-`BRIEF.md` → lenses → renderer → 10 designers in parallel → gallery → look → report → pick (or round two) → compare page → `design-finish-ui`.
+`BRIEF.md` → lenses → renderer → 10 designers in parallel → gallery → look → report → pick (or round two) → compare page → `firstlight`.
