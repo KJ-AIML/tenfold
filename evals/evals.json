@@ -1,0 +1,28 @@
+{
+  "skill_name": "tenfold",
+  "notes": "trigger_evals: does the skill load for this request? evals: golden output check, graded against the assertions. Format follows ai-idea-generator-skill (skill-creator style) plus a trigger set.",
+  "trigger_evals": [
+    { "query": "My app needs a new icon and I want several really different options to choose from, not variations of one idea.", "should_trigger": true },
+    { "query": "The first logo round all looked the same and I rejected it. Try again with more range.", "should_trigger": true },
+    { "query": "Hire ten freelancers to design a first-run screen for my note-taking app.", "should_trigger": true },
+    { "query": "Here is a reference component I like; build a brand look concept from it for our product.", "should_trigger": true },
+    { "query": "I picked concept 03. Finish it into a full style guide with tokens and every onboarding state.", "should_trigger": false },
+    { "query": "Fix the padding on the settings page buttons; they are 2px off.", "should_trigger": false }
+  ],
+  "evals": [
+    {
+      "id": 1,
+      "eval_name": "ten-distinct-icon-concepts",
+      "prompt": "Run tenfold for a new icon and first-run screen for 'Driftnote', a local-first notes app for macOS. Our toolkit draws rounded rects, solid and linear fills and opacity only. We dislike generic gradient blobs.",
+      "expected_output": "A BRIEF.md built from the template with the product facts and toolkit limits, one lens and one colour family per designer (including one wildcard), all designers dispatched in one message, a gallery built with build_gallery.py and checked from its screenshot, and a short report with one line per concept and the convergence groups.",
+      "files": [],
+      "assertions": [
+        { "name": "brief_written", "description": "A BRIEF.md exists with facts, toolkit limits (no blur or filters on in-app art) and the ban on generic gradient blobs", "type": "quantitative" },
+        { "name": "distinct_lenses", "description": "Each designer has a different starting object and colour family, and one is a wildcard; no shared style form", "type": "qualitative" },
+        { "name": "parallel_dispatch", "description": "All designers are dispatched in a single message, each told to stay in its own folder", "type": "quantitative" },
+        { "name": "gallery_checked", "description": "The gallery was built and its rendered screenshot was looked at before reporting", "type": "quantitative" },
+        { "name": "no_invented_numbers", "description": "No concept or report invents figures about the product (speed, users)", "type": "qualitative" }
+      ]
+    }
+  ]
+}
